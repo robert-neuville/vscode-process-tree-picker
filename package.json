@@ -1,0 +1,57 @@
+{
+  "name": "process-tree-picker",
+  "displayName": "Process Tree Picker",
+  "description": "A sortable, hierarchical Webview process picker for VS Code launch.json.",
+  "publisher": "local",
+  "version": "0.2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "processTreePicker.pickProcess",
+        "title": "Process Tree Picker: Pick Process (PID)"
+      },
+      {
+        "command": "processTreePicker.pickProgram",
+        "title": "Process Tree Picker: Pick Program (Executable Path)"
+      }
+    ],
+    "configuration": {
+      "title": "Process Tree Picker",
+      "properties": {
+        "processTreePicker.viewMode": {
+          "type": "string",
+          "enum": [
+            "internal",
+            "new_window"
+          ],
+          "enumDescriptions": [
+            "Open the process picker as a standard editor tab.",
+            "Open the process picker in a detached floating window."
+          ],
+          "default": "internal",
+          "description": "Controls how the Process Tree Picker Webview is displayed."
+        },
+        "processTreePicker.defaultFilter": {
+          "type": "string",
+          "default": "",
+          "description": "Fallback filter text used when no cached filter exists."
+        },
+        "processTreePicker.excludePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Case-insensitive process names or command-line patterns to hide from the list."
+        }
+      }
+    }
+  }
+}
