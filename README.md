@@ -1,6 +1,6 @@
 # Process Tree Picker
 
-A VS Code extension that replaces the default `pickProcess` dropdown with a sortable, hierarchical TreeView Webview.
+A VS Code extension that replaces the default `pickProcessPID` dropdown with a sortable, hierarchical TreeView Webview.
 
 ## Features
 
@@ -10,6 +10,13 @@ A VS Code extension that replaces the default `pickProcess` dropdown with a sort
 - Refresh button (`F5`) and full keyboard navigation (`↑`, `↓`, `Enter`, `Esc`, `←`/`→`).
 - Supports filling both `processId` and `program` from a single selection.
 - Configurable display mode: standard editor tab (`internal`) or detached floating window (`new_window`).
+
+## Commands
+
+- `processTreePicker.pickProcessPID` pick a process PID
+- `processTreePicker.pickProcessName` pick a process program name
+
+Note: `pickProcessName` may be `undefined` if privileges are needed to read process name
 
 ## Settings (`settings.json`)
 
@@ -32,8 +39,8 @@ A VS Code extension that replaces the default `pickProcess` dropdown with a sort
   "name": "Attach (Process Tree Picker)",
   "type": "cppdbg",
   "request": "attach",
-  "program": "${command:processTreePicker.pickProgram}",
-  "processId": "${command:processTreePicker.pickProcess}"
+  "program": "${command:processTreePicker.pickProcessName}",
+  "processId": "${command:processTreePicker.pickProcessPID}"
 }
 ```
 
@@ -43,7 +50,7 @@ A VS Code extension that replaces the default `pickProcess` dropdown with a sort
   "name": "Attach (MSVC)",
   "type": "cppvsdbg",
   "request": "attach",
-  "processId": "${command:processTreePicker.pickProcess}"
+  "processId": "${command:processTreePicker.pickProcessPID}"
 }
 ```
 
@@ -64,7 +71,7 @@ A VS Code extension that replaces the default `pickProcess` dropdown with a sort
     {
       "id": "pickMainProgram",
       "type": "command",
-      "command": "processTreePicker.pickProgram",
+      "command": "processTreePicker.pickProcessName",
       "args": {
         "title": "Select Main App Process",
         "viewMode": "new_window",
@@ -74,9 +81,30 @@ A VS Code extension that replaces the default `pickProcess` dropdown with a sort
     {
       "id": "pickMainPid",
       "type": "command",
-      "command": "processTreePicker.pickProcess"
+      "command": "processTreePicker.pickProcessPID"
     }
   ]
+}
+```
+
+### Test command (output selected process pid and program as console output)
+
+```json
+{
+    "name": "Test Process Tree Picker",
+    "type": "node",
+    "request": "launch",
+    "console": "integratedTerminal",
+    "runtimeArgs":
+    [
+        "-e",
+        "console.log('pickProcessPID value:', process.env.pickProcessPID);console.log('pickProcessName value:', process.env.pickProcessName);"
+    ],
+    "env":
+    {
+        "pickProcessPID": "${command:processTreePicker.pickProcessPID}",
+        "pickProcessName": "${command:processTreePicker.pickProcessName}"
+    }
 }
 ```
 

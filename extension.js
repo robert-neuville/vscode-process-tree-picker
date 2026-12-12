@@ -112,7 +112,7 @@ function applyExclusions(processes, excludePatterns) {
 }
 
 /**
- * Generates the Webview HTML with a sortable TreeView, clearable filter, refresh button, and keyboard navigation.
+ * Generates the Webview HTML with a fixed toolbar, sticky table header, sortable TreeView, and keyboard navigation.
  */
 function getWebviewContent(processes, defaultFilter = '') {
   const safeJson = JSON.stringify(processes).replace(/</g, '\\u003c');
@@ -123,8 +123,27 @@ function getWebviewContent(processes, defaultFilter = '') {
 <head>
   <meta charset="UTF-8">
   <style>
-    body { font-family: var(--vscode-font-family); color: var(--vscode-foreground); padding: 12px; }
-    .toolbar { display: flex; gap: 8px; margin-bottom: 10px; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    body {
+      font-family: var(--vscode-font-family);
+      color: var(--vscode-foreground);
+      background: var(--vscode-editor-background);
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
     .filter-wrapper { position: relative; flex: 1; display: flex; align-items: center; }
     input {
       width: 100%; padding: 6px 28px 6px 8px; box-sizing: border-box;
@@ -144,10 +163,24 @@ function getWebviewContent(processes, defaultFilter = '') {
     }
     button:hover:not(:disabled) { background: var(--vscode-button-hoverBackground); }
     button:disabled { opacity: 0.6; cursor: wait; }
+    .table-container {
+      flex: 1;
+      overflow-y: auto;
+      min-height: 0;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--vscode-panel-border); }
-    th { cursor: pointer; user-select: none; white-space: nowrap; }
-    th:hover { background: var(--vscode-list-hoverBackground); }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--vscode-editor-background);
+      z-index: 1;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      box-shadow: inset 0 -1px 0 var(--vscode-panel-border);
+    }
+    thead th:hover { background: var(--vscode-list-hoverBackground); }
     tbody tr { cursor: pointer; }
     tbody tr:hover { background: var(--vscode-list-hoverBackground); }
     tbody tr.selected {
@@ -174,17 +207,19 @@ function getWebviewContent(processes, defaultFilter = '') {
     <button id="refreshBtn" type="button" title="Refresh process list (F5)">↻ Refresh</button>
   </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th data-sort="name">Process <span id="sort-name"></span></th>
-        <th data-sort="pid">PID <span id="sort-pid"></span></th>
-        <th data-sort="exe">Executable <span id="sort-exe"></span></th>
-        <th>Command Line</th>
-      </tr>
-    </thead>
-    <tbody id="rows"></tbody>
-  </table>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th data-sort="name">Process <span id="sort-name"></span></th>
+          <th data-sort="pid">PID <span id="sort-pid"></span></th>
+          <th data-sort="exe">Executable <span id="sort-exe"></span></th>
+          <th>Command Line</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
 
   <script>
     const vscode = acquireVsCodeApi();
@@ -501,9 +536,9 @@ async function openProcessPickerWebview(context, args) {
 }
 
 /**
- * Shares a single Webview selection between pickProcess and pickProgram.
+ * Shares a single Webview selection between pickProcessPID and pickProcessName.
  */
-async function pickProcessOnce(context, args) {
+async function pickProcessPIDOnce(context, args) {
   if (lastPick && (Date.now() - lastPickTime) < 3000) {
     return lastPick;
   }
@@ -524,12 +559,12 @@ async function pickProcessOnce(context, args) {
 
 function activate(context) {
   context.subscriptions.push(
-    vscode.commands.registerCommand('processTreePicker.pickProcess', async (args) => {
-      const res = await pickProcessOnce(context, args);
+    vscode.commands.registerCommand('processTreePicker.pickProcessPID', async (args) => {
+      const res = await pickProcessPIDOnce(context, args);
       return res ? res.pid : undefined;
     }),
-    vscode.commands.registerCommand('processTreePicker.pickProgram', async (args) => {
-      const res = await pickProcessOnce(context, args);
+    vscode.commands.registerCommand('processTreePicker.pickProcessName', async (args) => {
+      const res = await pickProcessPIDOnce(context, args);
       return res ? res.exe : undefined;
     })
   );
