@@ -7,7 +7,7 @@
     "url": "https://github.com/robert-neuville/vscode_processTreePicker"
   },
   "publisher": "RobertNeuville",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "engines": {
     "vscode": "^1.85.0"
   },
