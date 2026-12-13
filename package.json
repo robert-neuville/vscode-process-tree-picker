@@ -2,8 +2,12 @@
   "name": "process-tree-picker",
   "displayName": "Process Tree Picker",
   "description": "A sortable, hierarchical Webview process picker for VS Code launch.json.",
-  "repository": "https://github.com/robert-neuville/vscode_processTreePicker",
-  "publisher": "local",
+  "repository":
+  {
+    "type": "git",
+    "url": "https://github.com/robert-neuville/vscode_processTreePicker"
+  },
+  "publisher": "RobertNeuville",
   "version": "0.3.0",
   "engines": {
     "vscode": "^1.85.0"
