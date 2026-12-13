@@ -27,20 +27,20 @@ As an experienced C/C++ developer — having used Visual Studio for years, but b
 
  - As an internal window
 
-<a href="https://raw.githubusercontent.com/robert-neuville/vscode_processTreePicker/refs/tags/0.3.0/images/internal.png" target="_blank">
-  <img src="images/internal.png" alt="As an internal window" width="400">
+<a href="docs/internal.png" target="_blank">
+  <img src="docs/internal.png" alt="As an internal window" width="400">
 </a>
 
  - As a new window
 
-<a href="https://raw.githubusercontent.com/robert-neuville/vscode_processTreePicker/refs/tags/0.3.0/images/new_window.png" target="_blank">
-  <img src="images/new_window.png" alt="As a new window" width="400">
+<a href="docs/new_window.png" target="_blank">
+  <img src="docs/new_window.png" alt="As a new window" width="400">
 </a>
 
  - Settings
 
-<a href="https://raw.githubusercontent.com/robert-neuville/vscode_processTreePicker/refs/tags/0.3.0/images/settings.png" target="_blank">
-  <img src="images/settings.png" alt="Settings" width="400">
+<a href="docs/settings.png" target="_blank">
+  <img src="docs/settings.png" alt="Settings" width="400">
 </a>
 
 
