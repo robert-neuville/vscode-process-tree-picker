@@ -27,19 +27,19 @@ As an experienced C/C++ developper who used Visual Studio for years but a newbie
 
  - As an internal window
 
-<a href="https://github.com/robert-neuville/vscode_processTreePicker/images/internal.png" target="_blank">
+<a href="https://raw.githubusercontent.com/robert-neuville/vscode_processTreePicker/refs/tags/0.3.0/images/internal.png" target="_blank">
   <img src="images/internal.png" alt="As an internal window" width="400">
 </a>
 
  - As a new window
 
-<a href="https://github.com/robert-neuville/vscode_processTreePicker/images/new_window.png" target="_blank">
+<a href="https://raw.githubusercontent.com/robert-neuville/vscode_processTreePicker/refs/tags/0.3.0/images/new_window.png" target="_blank">
   <img src="images/new_window.png" alt="As a new window" width="400">
 </a>
 
  - Settings
 
-<a href="https://github.com/robert-neuville/vscode_processTreePicker/images/settings.png" target="_blank">
+<a href="https://raw.githubusercontent.com/robert-neuville/vscode_processTreePicker/refs/tags/0.3.0/images/settings.png" target="_blank">
   <img src="images/settings.png" alt="Settings" width="400">
 </a>
 
