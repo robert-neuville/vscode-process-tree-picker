@@ -1,6 +1,6 @@
 {
   "name": "vscode-process-tree-picker",
-  "displayName": "Process Tree Picker",
+  "displayName": "VSCode Process Tree Picker",
   "description": "A sortable, hierarchical Webview process picker for VS Code launch.json.",
   "repository": {
     "type": "git",
