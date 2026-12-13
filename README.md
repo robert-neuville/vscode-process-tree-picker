@@ -2,6 +2,11 @@
 
 A VS Code extension that replaces the default `pickProcessPID` dropdown with a sortable, hierarchical TreeView Webview.
 
+Tired of looking for a particular process in the default quick pick `pick process` VS Code window when debugging multiprocess or system apps, I needed a hierarchical tree view.
+
+As an experienced C/C++ developper who used Visual Studio for years but a newbie about VS Code and typescript, I used AI to generate most of the code.
+
+
 ## Features
 
 - Displays parent/child process relationships.
@@ -16,7 +21,28 @@ A VS Code extension that replaces the default `pickProcessPID` dropdown with a s
 - `processTreePicker.pickProcessPID` pick a process PID
 - `processTreePicker.pickProcessName` pick a process program name
 
-Note: `pickProcessName` may be `undefined` if privileges are needed to read process name
+⚠️ `pickProcessName` may be `undefined` if privileges are needed to read process name
+
+## Screenshots
+
+ - As an internal window
+
+<a href="https://github.com/robert-neuville/vscode_processTreePicker/images/internal.png" target="_blank">
+  <img src="images/internal.png" alt="As an internal window" width="400">
+</a>
+
+ - As a new window
+
+<a href="https://github.com/robert-neuville/vscode_processTreePicker/images/new_window.png" target="_blank">
+  <img src="images/new_window.png" alt="As a new window" width="400">
+</a>
+
+ - Settings
+
+<a href="https://github.com/robert-neuville/vscode_processTreePicker/images/settings.png" target="_blank">
+  <img src="images/settings.png" alt="Settings" width="400">
+</a>
+
 
 ## Settings (`settings.json`)
 
